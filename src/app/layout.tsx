@@ -1,22 +1,23 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import {ReactNode} from "react";
-import {Header} from "@/widgets/header";
-import {Footer} from "@/widgets/footer";
-
+import { ReactNode } from "react";
+import { Header } from "@/widgets/header";
+import { Footer } from "@/widgets/footer";
 
 export const metadata: Metadata = {
-    title: "Book Store",
-    description: "Search and save books",
+  title: "Book Store",
+  description: "Search and save books",
 };
 
-export default function Layout({children}: {children: ReactNode}) {
+export default function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body className="min-h-screen flex flex-col">
-      <Header />
-      <main className="flex-1 max-w-screen mx-auto p-4 flex items-center">{children}</main>
-      <Footer />
+      <body className="flex flex-col items-center justify-center h-screen w-screen">
+        <Header />
+        <main className="flex-1 w-full mx-auto flex items-center h-full">
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );
