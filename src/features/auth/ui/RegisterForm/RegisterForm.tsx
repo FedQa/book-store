@@ -4,7 +4,7 @@ import axios from "axios";
 import { debounce } from "@/shared/lib/debounce";
 import { loadingStore } from "@/shared/model/loadingStore";
 import { useState } from "react";
-import { url } from "@/shared/config/api";
+import {authUrl} from "@/shared/config/api";
 import { Spinner } from "@/widgets/loader/Spinner";
 
 export const RegisterForm = () => {
@@ -25,11 +25,12 @@ export const RegisterForm = () => {
   const handleRegister = async () => {
     try {
       setIsLoading(true);
-      const response = await axios.post(url, {
+      const response = await axios.post(authUrl, {
         login: formData.login,
         password: formData.password,
       });
       const data = await response.data;
+      console.log("data REGISTER", data)
     } catch (error) {
       console.log(error);
     } finally {
