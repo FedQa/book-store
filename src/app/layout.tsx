@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import {ReactNode} from "react";
-import {Header} from "@/widgets/header";
-import {Footer} from "@/widgets/footer";
-
+import { ReactNode } from "react";
+import { Header } from "@/widgets/header";
+import { Footer } from "@/widgets/footer";
+import {AuthGuard} from "@/shared/ui/AuthGuard/AuthGuard";
 
 export const metadata: Metadata = {
-    title: "Book Store",
-    description: "Search and save books",
+  title: "Book Store",
+  description: "Search and save books",
 };
 
-export default function Layout({children}: {children: ReactNode}) {
+export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
-      <body className="min-h-screen flex flex-col">
-      <Header />
-      <main className="flex-1 max-w-screen mx-auto p-4 flex items-center">{children}</main>
-      <Footer />
+    <html>
+      <body className="flex flex-col min-h-screen w-full">
+        <Header />
+        <main className="flex flex-1 items-center justify-center w-full">
+          <AuthGuard>{children}</AuthGuard>
+        </main>
+        <Footer />
       </body>
     </html>
   );

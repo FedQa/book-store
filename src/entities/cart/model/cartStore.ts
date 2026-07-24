@@ -1,7 +1,7 @@
 import {create} from "zustand";
 import {Book} from "@/shared/types/book";
-import {immer} from "zustand/middleware/immer";
 import {persist} from "zustand/middleware";
+import {immer} from "zustand/middleware/immer";
 
 
 type CartBook = Book & { quantity: number, price: number, currencyCode: string };
